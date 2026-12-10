@@ -1,12 +1,11 @@
 -- tree-sitter is a parser generator tool and an incremental parsing library.
 vim.pack.add { 'https://github.com/nvim-treesitter/nvim-treesitter' }
 
--- parsers neovim already ships (c, lua, markdown, markdown_inline, query, vim,
--- vimdoc) are left out: they are reported as installed and never downloaded
+-- parsers neovim already ships (c, diff, lua, markdown, markdown_inline, query,
+-- vim, vimdoc) are left out: they are reported as installed and never downloaded
 local ensure_installed = {
   'bash',
   'css',
-  'diff',
   'dockerfile',
   'go',
   'gomod',
@@ -34,7 +33,7 @@ local parsers_to_install = vim
   :totable()
 require('nvim-treesitter').install(parsers_to_install)
 
--- :PackUpdate bumps the parser revisions pinned by the plugin (and its
+-- :packupdate bumps the parser revisions pinned by the plugin (and its
 -- queries) but leaves the compiled parsers on disk untouched; keep them in sync
 vim.api.nvim_create_autocmd('PackChanged', {
   group = vim.api.nvim_create_augroup('treesitter-update-parsers', { clear = true }),

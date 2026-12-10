@@ -56,7 +56,7 @@ api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
   callback = function()
-    vim.hl.on_yank()
+    vim.hl.hl_op()
   end,
 })
 
@@ -67,30 +67,6 @@ api.nvim_create_autocmd('VimResized', {
     vim.cmd.wincmd '='
   end,
 })
-
--- update all registered plugins
-api.nvim_create_user_command('PackUpdate', function()
-  vim.notify('Updating plugins… (use :w in the buffer to confirm)', vim.log.levels.INFO)
-  vim.pack.update()
-end, { desc = 'Update all plugins' })
-
--- remove plugins installed on disk but no longer registered
-api.nvim_create_user_command('PackClean', function()
-  local unused = {}
-  for _, pkg in ipairs(vim.pack.get()) do
-    if not pkg.active then
-      table.insert(unused, pkg.spec.name)
-    end
-  end
-
-  if #unused == 0 then
-    vim.notify('No unused plugins found', vim.log.levels.INFO)
-    return
-  end
-
-  vim.notify('Removing unused plugins: ' .. table.concat(unused, ', '), vim.log.levels.INFO)
-  vim.pack.del(unused)
-end, { desc = 'Remove unused plugins from disk' })
 
 -- Automatically open fzf-lua if not explicitly opening a file
 api.nvim_create_autocmd('VimEnter', {

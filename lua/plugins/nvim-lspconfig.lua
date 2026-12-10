@@ -17,7 +17,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
   callback = function(event)
     local function map(keys, fn, desc)
-      vim.keymap.set('n', keys, fn, { buffer = event.buf, desc = desc })
+      vim.keymap.set('n', keys, fn, { buf = event.buf, desc = desc })
     end
 
     local fzf = require 'fzf-lua'
@@ -25,13 +25,13 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('grt', fzf.lsp_typedefs, 'Go to type definition')
     map('grr', fzf.lsp_references, 'List references')
     map('gri', fzf.lsp_implementations, 'Go to implementation')
-    vim.keymap.set({ 'n', 'x' }, 'gra', fzf.lsp_code_actions, { buffer = event.buf, desc = 'Code action' })
+    vim.keymap.set({ 'n', 'x' }, 'gra', fzf.lsp_code_actions, { buf = event.buf, desc = 'Code action' })
     map('gs', vim.lsp.buf.signature_help, 'Signature help')
     map('gy', fzf.lsp_document_symbols, 'Document symbols')
     map('gW', fzf.lsp_live_workspace_symbols, 'Workspace symbols')
     vim.keymap.set({ 'n', 'x' }, '<leader>f', function()
       require('conform').format { async = true, lsp_format = 'fallback' }
-    end, { buffer = event.buf, desc = 'Format buffer' })
+    end, { buf = event.buf, desc = 'Format buffer' })
   end,
 })
 
