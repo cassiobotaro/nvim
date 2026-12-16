@@ -29,8 +29,21 @@ vim.api.nvim_create_autocmd('LspAttach', {
     map('gs', vim.lsp.buf.signature_help, 'Signature help')
     map('gy', fzf.lsp_document_symbols, 'Document symbols')
     map('gW', fzf.lsp_live_workspace_symbols, 'Workspace symbols')
+
+    -- the global 'foldexpr' (treesitter) stays as the fallback
+    local client = assert(vim.lsp.get_client_by_id(event.data.client_id))
+    if client:supports_method 'textDocument/foldingRange' then
+      for _, win in ipairs(vim.fn.win_findbuf(event.buf)) do
+        vim.wo[win][0].foldexpr = 'v:lua.vim.lsp.foldexpr()'
+      end
+    end
   end,
 })
+
+vim.lsp.inlay_hint.enable()
+vim.keymap.set('n', '<leader>th', function()
+  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
+end, { desc = 'Toggle inlay hints' })
 
 require('mason').setup {
   ui = {

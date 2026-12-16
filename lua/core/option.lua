@@ -12,6 +12,7 @@ vim.opt.smartcase = true -- override ignorecase when search pattern has uppercas
 vim.opt.shiftround = true -- round indent to multiple of 'shiftwidth'.  Applies to > and < commands
 vim.opt.updatetime = 100 -- if this many milliseconds nothing is typed the swap file will be written to disk. Also used for the CursorHold autocommand event
 vim.opt.scrolloff = 12 -- minimal number of screen lines to keep above and below the cursor
+vim.opt.scrolloffpad = 1 -- apply 'scrolloff' at the end of the file too, instead of letting the cursor reach the bottom
 vim.opt.breakindent = true -- enable break indent
 vim.opt.cursorline = true -- highlight current line
 vim.opt.splitright = true -- open vertical splits to the right
