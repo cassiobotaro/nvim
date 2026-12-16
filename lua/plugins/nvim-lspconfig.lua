@@ -40,11 +40,6 @@ vim.api.nvim_create_autocmd('LspAttach', {
   end,
 })
 
-vim.lsp.inlay_hint.enable()
-vim.keymap.set('n', '<leader>th', function()
-  vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled())
-end, { desc = 'Toggle inlay hints' })
-
 require('mason').setup {
   ui = {
     icons = {
