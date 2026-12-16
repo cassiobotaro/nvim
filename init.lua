@@ -23,3 +23,4 @@ require 'plugins.conform'
 require 'plugins.minuet'
 require 'plugins.lualine'
 require 'plugins.blink-cmp'
+require 'plugins.mini-clue' -- last: its triggers must be the newest buffer-local maps
