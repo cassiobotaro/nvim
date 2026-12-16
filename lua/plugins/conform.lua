@@ -15,3 +15,7 @@ require('conform').setup {
     html = { 'prettier' },
   },
 }
+
+vim.keymap.set({ 'n', 'x' }, '<leader>f', function()
+  require('conform').format { async = true, lsp_format = 'fallback' }
+end, { desc = 'Format buffer' })
