@@ -14,7 +14,7 @@ require('gitsigns').setup {
       gs.nav_hunk 'prev'
     end, 'Previous hunk')
     map('n', '<leader>gs', gs.stage_hunk, 'Stage/unstage hunk (toggle)')
-    map('v', '<leader>gs', function()
+    map('x', '<leader>gs', function()
       gs.stage_hunk { vim.fn.line '.', vim.fn.line 'v' }
     end, 'Stage selection')
     map('n', '<leader>gp', gs.preview_hunk, 'Preview hunk')
