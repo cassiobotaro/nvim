@@ -1,7 +1,7 @@
 local map = vim.keymap.set
 
-map('v', 'J', [[:m '>+1<CR>gv=gv]], { desc = 'Move lines down respecting indentation' })
-map('v', 'K', [[:m '<-2<CR>gv=gv]], { desc = 'Move lines up respecting indentation' })
+map('x', 'J', [[:m '>+1<CR>gv=gv]], { desc = 'Move lines down respecting indentation' })
+map('x', 'K', [[:m '<-2<CR>gv=gv]], { desc = 'Move lines up respecting indentation' })
 map('n', '<leader>r', [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]], { desc = 'Search and replace' })
 map('n', '<leader>-', vim.cmd.split, { desc = 'Split horizontally' })
 map('n', '<leader>|', vim.cmd.vsplit, { desc = 'Split vertically' })
@@ -14,5 +14,5 @@ map('n', '<leader>.', function()
   vim.cmd.lcd(vim.fn.expand '%:p:h')
 end, { desc = 'Set current file directory as working directory' })
 map('n', '<Esc>', '<cmd>nohlsearch<cr>', { desc = 'Clear search highlight' })
-map('v', '<', [[<gv]], { desc = 'Unindent and reselect' })
-map('v', '>', [[>gv]], { desc = 'Indent and reselect' })
+map('x', '<', [[<gv]], { desc = 'Unindent and reselect' })
+map('x', '>', [[>gv]], { desc = 'Indent and reselect' })
