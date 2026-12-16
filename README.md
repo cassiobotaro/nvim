@@ -18,12 +18,13 @@
 | C compiler | Compile tree-sitter parsers (tree-sitter-cli) | `apt install build-essential` |
 | [curl](https://curl.se/), tar | Download and unpack parser sources (nvim-treesitter) | `apt install curl tar` |
 | unzip | Unpack tools that Mason downloads as zip (e.g. `stylua`) | `apt install unzip` |
-| [Node.js](https://nodejs.org/) | LSP servers (TypeScript, YAML, JSON, Dockerfile…) | `apt install nodejs` |
-| [Go](https://go.dev/) | LSP + tools for Go files (`gopls`, `goimports`) | Optional |
+| [Node.js](https://nodejs.org/) | LSP servers (TypeScript, YAML, JSON, Bash…) | `apt install nodejs` |
+| [Python 3](https://www.python.org/) | Mason installs `ty` in a virtual environment | `apt install python3 python3-venv` |
+| [Go](https://go.dev/) | LSP + tools for Go files (`gopls`, `goimports`, `gofumpt`) | Optional |
 | [Nerd Font](https://www.nerdfonts.com/) | Icons in UI | Optional, recommended |
 
 > `fd` is optional but speeds up file search: `apt install fd-find`
-
+>
 > Install `tree-sitter-cli` with a package manager, not npm, as [nvim-treesitter requires](https://github.com/nvim-treesitter/nvim-treesitter#requirements). The `apt` package on Ubuntu 26.04 is 0.25.9, older than the required 0.26.1.
 
 Steps:

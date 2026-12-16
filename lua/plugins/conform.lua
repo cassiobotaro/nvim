@@ -4,7 +4,7 @@ require('conform').setup {
   formatters_by_ft = {
     lua = { 'stylua' },
     python = { 'ruff_fix', 'ruff_organize_imports', 'ruff_format' },
-    go = { 'goimports' },
+    go = { 'goimports', 'gofumpt' },
     sh = { 'shfmt' },
     javascript = { 'prettier' },
     typescript = { 'prettier' },
@@ -13,6 +13,7 @@ require('conform').setup {
     json = { 'prettier' },
     css = { 'prettier' },
     html = { 'prettier' },
+    toml = { 'tombi' },
   },
 }
 

@@ -46,21 +46,23 @@ require('mason').setup {
 local packages = {
   'bash-language-server',
   'css-lsp',
-  'dockerfile-language-server',
+  'docker-language-server',
   'eslint-lsp',
+  'gofumpt',
   'goimports',
   'gopls',
   'html-lsp',
   'json-lsp',
   'lua-language-server',
   'prettier',
-  'pyright',
   'ruff',
   'shellcheck',
   'shfmt',
   'stylua',
+  'tombi',
+  'tsc',
+  'ty',
   'yaml-language-server',
-  'typescript-language-server',
 }
 local registry = require 'mason-registry'
 vim.schedule(function()
@@ -76,19 +78,29 @@ vim.schedule(function()
   end)
 end)
 
+-- nvim detects compose files as plain yaml, and docker_language_server only
+-- attaches to yaml.docker-compose
+vim.filetype.add {
+  pattern = {
+    ['.*/compose%.[%w%-_.]*ya?ml'] = 'yaml.docker-compose',
+    ['.*/docker%-compose%.[%w%-_.]*ya?ml'] = 'yaml.docker-compose',
+  },
+}
+
 vim.lsp.enable {
   'bashls',
   'cssls',
-  'dockerls',
+  'docker_language_server',
   'eslint',
   'gopls',
   'html',
   'jsonls',
   'lua_ls',
-  'pyright',
   'ruff',
+  'tombi',
+  'tsc',
+  'ty',
   'yamlls',
-  'ts_ls',
 }
 
 vim.diagnostic.config {
