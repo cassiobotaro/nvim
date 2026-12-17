@@ -49,6 +49,10 @@
       "rev": "5d58117d176c133f4cb5585ec8cb3450881c89a0",
       "src": "https://github.com/nvim-mini/mini.icons"
     },
+    "mini.statuscolumn": {
+      "rev": "b53c1fa84e1b2f9ef78a86656c2546055376e0c3",
+      "src": "https://github.com/nvim-mini/mini.statuscolumn"
+    },
     "mini.tabline": {
       "rev": "49575f2d8059361d4560ed8c2a3d25379caa611f",
       "src": "https://github.com/nvim-mini/mini.tabline"
